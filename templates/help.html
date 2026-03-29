@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>About Climate Analytics</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+background:url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21") no-repeat center center/cover;
+color:white;
+}
+
+.overlay{
+background:rgba(0,0,0,0.75);
+min-height:100vh;
+padding:40px;
+}
+
+h1{
+text-align:center;
+font-size:45px;
+}
+
+.card{
+background:rgba(255,255,255,0.1);
+padding:25px;
+border-radius:12px;
+margin:20px auto;
+width:80%;
+backdrop-filter:blur(10px);
+box-shadow:0 10px 30px rgba(0,0,0,0.6);
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.03);
+}
+
+h2{
+color:#ffd369;
+}
+
+.formula{
+background:black;
+padding:10px;
+border-radius:8px;
+margin-top:10px;
+font-family:monospace;
+color:#00ffea;
+}
+
+.flow{
+background:#111;
+padding:20px;
+border-radius:10px;
+font-family:monospace;
+color:#00ffea;
+text-align:center;
+}
+
+button{
+position:fixed;
+top:20px;
+left:20px;
+padding:10px 20px;
+border:none;
+background:#ff4c4c;
+color:white;
+border-radius:8px;
+cursor:pointer;
+}
+
+button:hover{
+background:#ff7070;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay">
+
+<button onclick="window.location.href='/home'">Back</button>
+
+<h1>Climate Stream Analytics Project</h1>
+
+
+<div class="card">
+
+<h2>Problem Statement</h2>
+
+<p>
+
+Near real-time stream analytics of climate time-series: scalable assessment of global warming trajectories.
+
+</p>
+
+<p>
+
+This project analyzes global temperature data continuously and shows the warming trend in real time.
+
+The system reads temperature values from a dataset and streams them one by one to simulate real-time climate monitoring.
+
+</p>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>Objective of the Project</h2>
+
+<ul>
+
+<li>Analyze global temperature data</li>
+
+<li>Simulate real-time climate monitoring</li>
+
+<li>Calculate global warming trend</li>
+
+<li>Display data using live charts</li>
+
+<li>Understand climate change patterns</li>
+
+</ul>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>How the System Works</h2>
+
+<p>
+
+1. Temperature data is stored in a CSV file.
+
+</p>
+
+<p>
+
+2. Python Flask server reads the dataset.
+
+</p>
+
+<p>
+
+3. Data is streamed one value per second.
+
+</p>
+
+<p>
+
+4. JavaScript fetches the data from the API.
+
+</p>
+
+<p>
+
+5. Chart.js updates the graph in real time.
+
+</p>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>Mathematical Formula Used</h2>
+
+<p><b>1. Temperature Trend (Slope)</b></p>
+
+<div class="formula">
+
+Slope = (T₂ - T₁) / (Year₂ - Year₁)
+
+</div>
+
+<p>
+
+Where:
+
+T₂ = Latest temperature
+
+T₁ = Previous temperature
+
+</p>
+
+<p>
+
+If slope is positive → global warming
+
+If slope is negative → cooling
+
+</p>
+
+
+
+<p><b>2. Average Temperature</b></p>
+
+<div class="formula">
+
+Average = (Sum of all temperatures) / Number of data points
+
+</div>
+
+
+
+<p><b>3. Temperature Change</b></p>
+
+<div class="formula">
+
+ΔT = Current Temperature − Previous Temperature
+
+</div>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>System Flowchart</h2>
+
+<div class="flow">
+
+Temperature Dataset (CSV)
+
+↓
+
+Python Flask Server
+
+↓
+
+API Endpoint (/data)
+
+↓
+
+JavaScript Fetch Request
+
+↓
+
+Real-Time Data Processing
+
+↓
+
+Chart.js Visualization
+
+↓
+
+Live Global Temperature Graph
+
+</div>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>Technologies Used</h2>
+
+<ul>
+
+<li>Python Flask – Backend server</li>
+
+<li>JavaScript – Data fetching</li>
+
+<li>Chart.js – Graph visualization</li>
+
+<li>HTML & CSS – Frontend design</li>
+
+<li>CSV Dataset – Climate data</li>
+
+</ul>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>Conclusion</h2>
+
+<p>
+
+This system demonstrates how real-time data analytics can be used to monitor climate change trends.
+
+By streaming temperature data and calculating warming rates, the system helps visualize global warming patterns in an interactive way.
+
+</p>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Climate Stream Analytics</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+    padding-top:30px;
+}
+
+.title{
+    text-align:center;
+    font-size:40px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.card{
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border-radius:15px;
+    padding:20px;
+    margin-bottom:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+.stats{
+    display:flex;
+    justify-content:space-around;
+    text-align:center;
+}
+
+.statBox{
+    font-size:20px;
+}
+
+.statNumber{
+    font-size:28px;
+    font-weight:bold;
+    color:#ffcc00;
+}
+
+canvas{
+    background:white;
+    border-radius:10px;
+    padding:10px;
+}
+
+/* floating help button */
+
+.helpBtn{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    border:none;
+    background:#ff4757;
+    color:white;
+    font-size:24px;
+    cursor:pointer;
+    box-shadow:0 6px 20px rgba(0,0,0,0.4);
+    transition:0.3s;
+}
+
+.helpBtn:hover{
+    transform:scale(1.1);
+    background:#ff6b81;
+}
+
+/* popup help box */
+
+.helpBox{
+    position:fixed;
+    bottom:90px;
+    right:25px;
+    width:300px;
+    background:white;
+    color:black;
+    padding:15px;
+    border-radius:10px;
+    display:none;
+    box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+
+.fade{
+    animation:fadeIn 1s;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px)}
+    to{opacity:1; transform:translateY(0)}
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="container">
+
+<div class="title">
+🌍Climate Stream
+</div>
+
+<div class="card stats">
+
+<div class="statBox">
+<div>Warming Rate</div>
+<div class="statNumber" id="rate">0</div>
+</div>
+
+<div class="statBox">
+<div>Total Data Points</div>
+<div class="statNumber" id="count">0</div>
+</div>
+
+</div>
+
+
+<div class="card fade">
+
+<canvas id="chart" height="120"></canvas>
+
+</div>
+
+</div>
+
+
+<!-- Help Button -->
+
+<button class="helpBtn" onclick="openHelp()">?</button>
+
+<script>
+function openHelp(){
+    window.location.href="/help"
+}
+</script>
+
+<div class="helpBox" id="helpBox">
+
+<b>About Project</b>
+
+<p>
+This system performs near real-time streaming analysis of global temperature data.
+</p>
+
+<p>
+The graph updates continuously and calculates the warming trend using slope analysis.
+</p>
+
+<p>
+Higher slope = faster global warming.
+</p>
+
+</div>
+
+
+<script>
+
+const ctx = document.getElementById("chart");
+
+const chart = new Chart(ctx,{
+type:'line',
+
+data:{
+labels:[],
+datasets:[{
+label:'Global Temperature',
+data:[],
+borderColor:'red',
+backgroundColor:'rgba(255,0,0,0.2)',
+tension:0.3,
+fill:true,
+pointRadius:4
+}]
+},
+
+options:{
+animation:true,
+scales:{
+y:{
+title:{
+display:true,
+text:'Temperature Anomaly'
+}
+},
+x:{
+title:{
+display:true,
+text:'Year'
+}
+}
+}
+}
+});
+
+
+
+async function updateData(){
+
+const res = await fetch("/data");
+const data = await res.json();
+
+let time = new Date().toLocaleTimeString();
+
+chart.data.labels.push(time);
+chart.data.datasets[0].data.push(data.temperature);
+
+if(chart.data.labels.length > 20){
+    chart.data.labels.shift();
+    chart.data.datasets[0].data.shift();
+}
+
+chart.update();
+
+document.getElementById("rate").innerText = data.warming_rate;
+document.getElementById("count").innerText = data.total_points;
+
+}
+
+setInterval(updateData,1000);
+
+
+function toggleHelp(){
+
+let box = document.getElementById("helpBox");
+
+if(box.style.display === "none")
+box.style.display = "block";
+else
+box.style.display = "none";
+
+}
+
+</script>
+
+</body>
+</html>
